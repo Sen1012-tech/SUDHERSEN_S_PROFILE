@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudhersen S | M.Sc. Geography · Cartographic Atlas &amp; Web-GIS Portfolio</title>
+  <meta
+    name="description"
+    content="Interactive book-format academic portfolio, Web-GIS showcase, Tamil Nadu AQI portal, and GeoNotes blog of Sudhersen S — M.Sc. Geography Postgraduate at Central University of Tamil Nadu (CUTN)."
+  />
+
+  <!-- Google Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (coordinates/tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet.js CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <!-- Inline SVG Data-URI Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fef3c7' stroke-width='2' stroke-dasharray='4 3'/%3E%3Cpath d='M32 10v44M10 32h44' stroke='%23ffffff' stroke-width='1.5' opacity='0.7'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+
+  <!-- Stylesheet (flat root relative path for direct GitHub upload) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle AI-Generated Geography & Topographic Background Layer -->
+  <div class="geo-backdrop" aria-hidden="true">
+    <div class="geo-backdrop-image"></div>
+    <div class="geo-backdrop-wash"></div>
+  </div>
+
+  <a class="skip-link" href="#book-stage">Skip to atlas content</a>
+
+  <!-- Sticky Book Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#page=home" class="brand-link" data-page-nav="home" aria-label="Sudhersen S Home">
+        <span class="brand-avatar" id="header-brand-avatar" aria-hidden="true">
+          <svg viewBox="0 0 40 40" class="brand-avatar-svg">
+            <rect width="40" height="40" rx="8" fill="currentColor" fill-opacity="0.12" />
+            <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.65" />
+            <circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2" stroke-opacity="0.6" />
+            <text x="20" y="24" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="currentColor">SS</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name-text">Sudhersen S</span>
+          <span class="brand-sub" id="brand-sub-text">M.Sc. Geography · CUTN</span>
+        </span>
+      </a>
+
+      <!-- Dynamic Menu Bar (Editable in Admin Studio) + Short Admin Login Button at the end -->
+      <nav class="primary-nav" id="primary-nav" aria-label="Book chapters navigation">
+        <!-- Dynamically populated from SITE_DATA.navMenu + Admin button -->
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="quick-search-btn"
+          aria-label="Search GeoNotes articles"
+          title="Search GeoNotes articles"
+        >
+          <i data-lucide="search"></i>
+        </button>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle Light / Dark cartographic theme"
+        >
+          <span class="theme-icon-dark" aria-hidden="true"><i data-lucide="sun"></i></span>
+          <span class="theme-icon-light" aria-hidden="true"><i data-lucide="moon"></i></span>
+          <span class="theme-label">Dark</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open chapter menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Chapter Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <div class="container mobile-nav-links" id="mobile-nav-links">
+        <!-- Dynamically populated from SITE_DATA.navMenu + Admin -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle Geometric Telemetry & Active Book Page Indicator Strip -->
+  <div class="topo-telemetry-strip" aria-label="Geospatial coordinate telemetry and active book chapter">
+    <svg class="topo-banner-bg" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="halftone-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.15" fill="currentColor" opacity="0.2" />
+        </pattern>
+      </defs>
+      <rect width="1440" height="84" fill="url(#halftone-grid)" />
+      <path d="M-40 60 C 180 22, 360 76, 560 36 C 760 4, 960 72, 1180 28 C 1320 6, 1410 38, 1480 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.28" />
+    </svg>
+    <div class="container telemetry-inner">
+      <div class="telemetry-left">
+        <span class="telemetry-dot" aria-hidden="true"></span>
+        <span class="mono-text">WGS 84 · EPSG:4326</span>
+        <span class="telemetry-sep" aria-hidden="true">|</span>
+        <span class="mono-text" id="live-coords-readout">10.7726° N, 79.6344° E · CUTN THIRUVARUR</span>
+      </div>
+      <div class="telemetry-right mono-text">
+        <span id="book-chapter-status">CHAPTER 01 / 07 · PROFILE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       BOOK-FORMAT MULTI-PAGE STAGE (Zero Long Vertical Scroll — One Chapter Per View)
+       ======================================================================== -->
+  <main id="book-stage" class="book-stage">
+    <div class="container book-shell">
+      <!-- Top Book Spread Bar -->
+      <div class="book-spread-bar">
+        <div class="book-folio-title mono-text" id="book-folio-title">
+          <i data-lucide="book-open"></i>
+          <span>CHAPTER 01 · PROFILE &amp; ATLAS OVERVIEW</span>
+        </div>
+        <div class="book-spread-actions">
+          <a
+            href="#page=home"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tab-open mono-text"
+            id="open-page-new-tab"
+            title="Open this chapter in a new browser tab"
+          >
+            <i data-lucide="external-link"></i>
+            <span>Open Page in New Tab</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- CHAPTER 01: HOME / ACADEMIC PROFILE -->
+      <section class="book-page is-active" id="page-home" data-page="home" aria-label="Home & Academic Profile">
+        <div class="hero-profile-card">
+          <aside class="hero-portrait-col">
+            <div class="portrait-frame" id="portrait-frame">
+              <svg viewBox="0 0 260 280" class="portrait-svg" role="img" aria-label="Cartographic researcher profile emblem for Sudhersen S">
+                <defs>
+                  <linearGradient id="portraitBgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0f766e" />
+                    <stop offset="100%" stop-color="#0f172a" />
+                  </linearGradient>
+                </defs>
+                <rect width="260" height="280" rx="12" fill="url(#portraitBgLight)" />
+                <g stroke="#5eead4" stroke-opacity="0.18" stroke-width="1">
+                  <line x1="0" y1="70" x2="260" y2="70" />
+                  <line x1="0" y1="140" x2="260" y2="140" />
+                  <line x1="0" y1="210" x2="260" y2="210" />
+                  <line x1="65" y1="0" x2="65" y2="280" />
+                  <line x1="130" y1="0" x2="130" y2="280" />
+                  <line x1="195" y1="0" x2="195" y2="280" />
+                </g>
+                <circle cx="130" cy="126" r="88" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-opacity="0.4" />
+                <circle cx="130" cy="126" r="68" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="5 4" stroke-opacity="0.5" />
+                <circle cx="130" cy="126" r="48" fill="#0d9488" fill-opacity="0.22" stroke="#99f6e4" stroke-width="1.5" />
+                <polygon points="130,26 135,40 125,40" fill="#f59e0b" />
+                <text x="130" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#fbbf24" font-weight="600">N</text>
+                <text x="130" y="138" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="38" font-weight="700" fill="#f8fafc" letter-spacing="2">SS</text>
+                <rect x="18" y="218" width="224" height="44" rx="8" fill="#0f172a" fill-opacity="0.78" stroke="#2dd4bf" stroke-opacity="0.4" />
+                <text x="130" y="236" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600" fill="#f8fafc">SUDHERSEN S</text>
+                <text x="130" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#5eead4">M.Sc. GEOGRAPHY · CUTN</text>
+              </svg>
+            </div>
+
+            <a
+              href="SUDHERSEN_S_Resume.pdf"
+              download="SUDHERSEN_S_Resume.pdf"
+              class="btn btn-cv-block"
+              id="hero-cv-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i data-lucide="file-text"></i>
+              <span id="hero-cv-label">Download CV (PDF)</span>
+            </a>
+
+            <div class="portrait-meta">
+              <div class="portrait-meta-row">
+                <i data-lucide="map-pin"></i>
+                <span id="hero-portrait-location">Dharmapuri / Thiruvarur, TN</span>
+              </div>
+              <div class="portrait-meta-row">
+                <i data-lucide="award"></i>
+                <span id="hero-portrait-status">UGC NET · Ph.D. Admission</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="hero-content-col">
+            <div class="hero-kicker mono-text">
+              <i data-lucide="compass"></i>
+              <span id="hero-kicker-text">ACADEMIC PORTFOLIO &amp; WEB-GIS ATLAS</span>
+            </div>
+
+            <h1 class="hero-title" id="hero-name-title">Sudhersen S</h1>
+
+            <p class="hero-role" id="hero-role-text">
+              M.Sc. Geography Postgraduate | UGC NET Qualified (Ph.D. Admission) | GIS, Remote Sensing &amp; Hazard Modelling
+            </p>
+
+            <div class="hero-bio">
+              <p id="hero-bio-1"></p>
+              <p id="hero-bio-2"></p>
+            </div>
+
+            <div class="highlight-badges" id="hero-highlights-badges" aria-label="Key academic highlights">
+              <!-- Populated dynamically from SITE_DATA -->
+            </div>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-page-jump="projects">
+                <i data-lucide="globe"></i>
+                <span>Explore Works &amp; Projects</span>
+              </button>
+              <button type="button" class="btn btn-secondary" data-page-jump="aqi">
+                <i data-lucide="wind"></i>
+                <span>Tamil Nadu AQI Portal</span>
+              </button>
+              <button type="button" class="btn btn-outline" data-page-jump="blog">
+                <i data-lucide="book-open"></i>
+                <span>Read Field Notes &amp; Blog</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Circular Academic Identity Links Strip -->
+        <div class="academic-links-strip" aria-label="Academic and developer profiles">
+          <a href="mailto:sudhersendharmapuri@gmail.com" class="identity-link-item" id="identity-email-link">
+            <span class="identity-circle" aria-hidden="true"><i data-lucide="mail"></i></span>
+            <span class="identity-details">
+              <span class="identity-label">Email</span>
+              <span class="identity-value" id="identity-email-val">sudhersendharmapuri@gmail.com</span>
+            </span>
+          </a>
+
+          <a href="https://linkedin.com/in/sudhersen-s-dpi" target="_blank" rel="noopener noreferrer" class="identity-link-item" id="identity-linkedin-link">
+            <span class="identity-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </span>
+            <span class="identity-details">
+              <span class="identity-label">LinkedIn</span>
+              <span class="identity-value" id="identity-linkedin-val">linkedin.com/in/sudhersen-s-dpi</span>
+            </span>
+          </a>
+
+          <a href="https://github.com/sen1012-tech" target="_blank" rel="noopener noreferrer" class="identity-link-item" id="identity-github-link">
+            <span class="identity-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </span>
+            <span class="identity-details">
+              <span class="identity-label">GitHub</span>
+              <span class="identity-value" id="identity-github-val">github.com/sen1012-tech</span>
+            </span>
+          </a>
+
+          <button type="button" class="identity-link-item identity-link-btn" data-page-jump="journey">
+            <span class="identity-circle" aria-hidden="true"><i data-lucide="map"></i></span>
+            <span class="identity-details">
+              <span class="identity-label">Atlas Index</span>
+              <span class="identity-value">Open Spatial Journey Map →</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Book Chapter Table of Contents Cards -->
+        <div class="chapter-index-grid" id="chapter-index-grid" aria-label="Book chapters directory">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- CHAPTER 02: INTERACTIVE SPATIAL JOURNEY MAP -->
+      <section class="book-page" id="page-journey" data-page="journey" hidden aria-label="Interactive Spatial Journey Map">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono-text" id="copy-journey-eyebrow"></span>
+            <h2 class="section-title" id="copy-journey-title"></h2>
+            <p class="section-subtitle" id="copy-journey-subtitle"></p>
+          </div>
+          <div class="map-controls-bar" role="group" aria-label="Basemap switcher and map controls">
+            <button type="button" class="basemap-btn active" data-basemap="positron">Light Canvas</button>
+            <button type="button" class="basemap-btn" data-basemap="dark">Dark Canvas</button>
+            <button type="button" class="basemap-btn" data-basemap="satellite">Esri Imagery</button>
+            <button type="button" class="basemap-btn" data-basemap="topo">Topo Map</button>
+            <button type="button" class="basemap-btn basemap-reset" id="reset-map-btn" title="Reset view to all locations">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Reset View</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="journey-layout">
+          <div class="journey-sidebar" id="journey-sidebar" role="list" aria-label="Academic and fieldwork locations"></div>
+
+          <div class="map-panel">
+            <div id="spatial-journey-map" class="leaflet-map-container" aria-label="Interactive Leaflet map of Sudhersen S academic and fieldwork locations"></div>
+            <div class="map-footer-bar mono-text">
+              <span id="map-active-station">Active Station: Thiruvarur (CUTN) · 10.7726° N, 79.6344° E</span>
+              <span id="map-basemap-label">Basemap: Esri Light Gray Canvas</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 03: WORKS, INTERNSHIPS, PROJECTS & UPLOADED MAP GALLERY -->
+      <section class="book-page" id="page-projects" data-page="projects" hidden aria-label="Featured Research, Internships and Web-GIS Works">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono-text" id="copy-projects-eyebrow"></span>
+            <h2 class="section-title" id="copy-projects-title"></h2>
+            <p class="section-subtitle" id="copy-projects-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="experience-highlights-grid" id="experience-highlights-grid" aria-label="Highlighted research experience and presentations"></div>
+
+        <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-chip active" data-category="All" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-chip" data-category="Web-GIS Apps" role="tab" aria-selected="false">Web-GIS Apps</button>
+          <button type="button" class="filter-chip" data-category="Research & Publications" role="tab" aria-selected="false">Research &amp; Publications</button>
+          <button type="button" class="filter-chip" data-category="Cartography & Fieldwork" role="tab" aria-selected="false">Cartography &amp; Fieldwork</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <!-- Uploaded Maps, Images & Work PDFs Showcase (Rendered dynamically when items exist) -->
+        <div class="subsection-block" id="uploaded-gallery-section" hidden>
+          <h3 class="subsection-title">Uploaded Maps, Visual Plates &amp; Work PDFs</h3>
+          <div class="gallery-grid" id="uploaded-gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 04: TAMIL NADU AQI MAP PORTAL SHOWCASE -->
+      <section class="book-page" id="page-aqi" data-page="aqi" hidden aria-label="Tamil Nadu Air Quality Portal Web-GIS">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono-text" id="copy-aqi-eyebrow"></span>
+            <h2 class="section-title" id="copy-aqi-title"></h2>
+            <p class="section-subtitle" id="copy-aqi-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="aqi-showcase-layout" id="aqi-showcase-container">
+          <!-- Dynamically populated from SITE_DATA.aqiShowcase -->
+        </div>
+      </section>
+
+      <!-- CHAPTER 05: GEONOTES BLOG -->
+      <section class="book-page" id="page-blog" data-page="blog" hidden aria-label="GeoNotes Field Notes and Blog">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono-text" id="copy-blog-eyebrow"></span>
+            <h2 class="section-title" id="copy-blog-title"></h2>
+            <p class="section-subtitle" id="copy-blog-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="blog-toolbar">
+          <div class="filter-bar" id="blog-filters" role="tablist" aria-label="Filter GeoNotes articles by topic">
+            <button type="button" class="filter-chip active" data-blog-category="All" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-chip" data-blog-category="GIS & Remote Sensing" role="tab" aria-selected="false">GIS &amp; Remote Sensing</button>
+            <button type="button" class="filter-chip" data-blog-category="Geomorphology" role="tab" aria-selected="false">Geomorphology</button>
+            <button type="button" class="filter-chip" data-blog-category="Fieldwork" role="tab" aria-selected="false">Fieldwork</button>
+            <button type="button" class="filter-chip" data-blog-category="Web-GIS" role="tab" aria-selected="false">Web-GIS</button>
+          </div>
+
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+            <label for="blog-search" class="sr-only">Search GeoNotes articles</label>
+            <input
+              type="search"
+              id="blog-search"
+              class="search-input"
+              placeholder="Search articles, AHP, DEM, QGIS..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="blog-grid" id="blog-grid"></div>
+      </section>
+
+      <!-- CHAPTER 06: ACADEMIC CREDENTIALS, WORKSHOPS, SKILLS & PERSONAL DATA -->
+      <section class="book-page" id="page-credentials" data-page="credentials" hidden aria-label="Academic Credentials, Skills, Workshops and Personal Data">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono-text" id="copy-credentials-eyebrow"></span>
+            <h2 class="section-title" id="copy-credentials-title"></h2>
+            <p class="section-subtitle" id="copy-credentials-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="credentials-split">
+          <div class="panel-card">
+            <div class="panel-heading">
+              <i data-lucide="graduation-cap"></i>
+              <h3>Education Timeline</h3>
+            </div>
+            <div class="timeline" id="education-timeline"></div>
+          </div>
+
+          <div class="credentials-right-stack">
+            <div class="panel-card">
+              <div class="panel-heading">
+                <i data-lucide="award"></i>
+                <h3>Qualifications &amp; Honors</h3>
+              </div>
+              <div class="honors-list" id="honors-list"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-heading">
+                <i data-lucide="user-check"></i>
+                <h3>Personal Data &amp; Languages</h3>
+              </div>
+              <dl class="personal-data-grid" id="personal-data-grid"></dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection-block">
+          <h3 class="subsection-title">Technical &amp; Analytical Skills</h3>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+
+        <div class="subsection-block" id="workshops">
+          <h3 class="subsection-title">Workshops &amp; Certifications</h3>
+          <div class="workshops-grid" id="workshops-grid"></div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 07: CONTACT & ACADEMIC REFERENCES -->
+      <section class="book-page" id="page-references" data-page="references" hidden aria-label="Contact and Academic References">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono-text" id="copy-references-eyebrow"></span>
+            <h2 class="section-title" id="copy-references-title"></h2>
+            <p class="section-subtitle" id="copy-references-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="footer-grid">
+          <div class="panel-card">
+            <div class="panel-heading">
+              <i data-lucide="send"></i>
+              <h3>Direct Academic Contact</h3>
+            </div>
+            <p class="footer-desc">
+              Available for Ph.D. research opportunities, coastal/fluvial hazard modelling collaborations, GIS consulting, and academic inquiries.
+            </p>
+            <ul class="contact-list" id="contact-list"></ul>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-heading">
+              <i data-lucide="book-open"></i>
+              <h3>Academic References</h3>
+            </div>
+            <div class="refs-grid" id="references-grid"></div>
+            <p class="refs-note">
+              <i data-lucide="shield-alert"></i>
+              <span id="refs-note-text">Full contact details available upon academic or recruitment inquiry.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN LOGIN & FULL CONTENT EDITOR STUDIO (At the end of Menu Bar & Book Spine) -->
+      <section class="book-page" id="page-admin" data-page="admin" hidden aria-label="Admin Content Studio">
+        <div id="admin-root"></div>
+      </section>
+
+      <!-- Book Page-Turn Spine Controls -->
+      <footer class="book-pagination-bar" id="book-pagination-bar">
+        <button type="button" class="btn btn-outline btn-sm" id="prev-page-btn">
+          <i data-lucide="chevron-left"></i>
+          <span id="prev-page-label">Previous</span>
+        </button>
+
+        <div class="book-page-dots" id="book-page-dots" aria-label="Chapter page indicators">
+          <!-- Dynamically populated -->
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm" id="next-page-btn">
+          <span id="next-page-label">Next</span>
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Compact Site Colophon -->
+  <footer class="colophon-bar">
+    <div class="container colophon-inner">
+      <span>&copy; 2026 <strong id="colophon-name">Sudhersen S</strong> · Cartographic Portfolio Atlas</span>
+      <div class="colophon-actions">
+        <a href="SUDHERSEN_S_Resume.pdf" download="SUDHERSEN_S_Resume.pdf" target="_blank" rel="noopener noreferrer" id="colophon-cv-link">CV (PDF)</a>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="colophon-admin-btn" data-page-jump="admin">
+          <i data-lucide="lock"></i>
+          <span>Admin Studio</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Distraction-Free Modal Reader (Blog Posts, Project Case Studies & Uploaded Image/PDF Previews) -->
+  <div
+    class="modal-overlay"
+    id="article-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <article class="modal-dialog">
+      <header class="modal-header">
+        <div class="modal-meta-top">
+          <span class="modal-category-badge" id="modal-category">Category</span>
+          <span class="mono-text modal-meta-info" id="modal-meta-info">Date · Read Time</span>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-sm btn-outline" id="modal-copy-link" hidden>
+            <i data-lucide="link"></i>
+            <span id="copy-link-label">Copy Link</span>
+          </button>
+          <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close reader modal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="modal-body" id="modal-body">
+        <h2 class="modal-title" id="modal-title">Title</h2>
+        <div class="modal-tags" id="modal-tags"></div>
+        <div class="modal-content" id="modal-content"></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
